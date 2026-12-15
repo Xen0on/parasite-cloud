@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parasite Cloud</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- icons, used below through <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5 5L20 6"/></symbol>
+    <symbol id="i-aim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></g></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3a1 1 0 011 1v14a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1zM15 4h3a1 1 0 011 1v14a1 1 0 01-1 1h-3a1 1 0 01-1-1V5a1 1 0 011-1z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5l14 8.5-14 8.5z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5h8V4l9 8-9 8v-5.5H4z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="currentColor" d="M20 9.5h-8V4l-9 8 9 8v-5.5h8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l8 3v6c0 5.5-3.4 9-8 11-4.6-2-8-5.5-8-11V5z"/></symbol>
+  </svg>
+
+  <div class="pc-popup-root">
+    <div class="pc-card-container" id="pc-card" data-state="on">
+
+      <!-- FRONT SIDE -->
+      <div class="pc-card-front pc-artifact">
+        <div class="bio-orb orb-l1"></div><div class="bio-orb orb-l2"></div><div class="bio-orb orb-l3"></div>
+        <div class="bio-orb orb-tr1"></div><div class="bio-orb orb-tr2"></div><div class="bio-orb orb-tr3"></div>
+        <div class="bio-orb orb-br1"></div><div class="bio-orb orb-br2"></div><div class="bio-orb orb-br3"></div>
+        <div class="orb-red-dot"></div>
+
+        <div class="pc-title">Parasite Cloud</div>
+        <div class="reactor"><img src="icons/icon128.png" alt=""></div>
+
+        <div class="glass">
+          <div class="level" id="pc-threat-label" data-level="0">Clean</div>
+          <div class="count" id="pc-blocked-display">0</div>
+          <div class="count-label">blocked on this site</div>
+          <div class="total"><b id="val-session-blocked">0</b> in total</div>
+          <div class="lamps"><span>Network</span><span>Cosmetic</span><span id="lamp-fp">Fingerprint</span></div>
+          <div class="status" id="qs-text" hidden></div>
+        </div>
+
+        <button class="gel wide" id="pc-site-toggle"><span>Whitelist this site</span><svg><use href="#i-globe"/></svg></button>
+        <div class="pair">
+          <button class="gel" id="btn-picker" title="Click any element on the page to hide it for good"><span>Hide element</span><svg><use href="#i-aim"/></svg></button>
+          <button class="gel" id="btn-pause" title="Switch protection off for one hour"><span>Pause 1h</span><svg><use href="#i-pause"/></svg></button>
+        </div>
+        <button class="gel" id="pc-details-btn"><span>Details</span><svg><use href="#i-next"/></svg></button>
+        <button class="gel main" id="pc-protect-btn" title="Switch protection on or off everywhere"><span>Protecting</span><svg><use href="#i-shield"/></svg></button>
+      </div>
+
+      <!-- BACK SIDE -->
+      <div class="pc-card-back pc-artifact">
+        <div class="glass-oval"></div>
+        <div class="pc-title">Details</div>
+
+        <div class="details">
+          <div class="cat-row"><span>Ads</span><b id="val-ads">0</b></div>
+          <div class="cat-row"><span>Trackers</span><b id="val-trackers">0</b></div>
+          <div class="cat-row"><span>Recorders</span><b id="val-recorders">0</b></div>
+          <div class="cat-row"><span>Popups</span><b id="val-popups">0</b></div>
+          <div class="cat-row"><span>Miners</span><b id="val-miners">0</b></div>
+          <div class="cat-row"><span>Fingerprint</span><b id="val-fingerprint">0</b></div>
+          <div class="cat-row"><span>Social</span><b id="val-social">0</b></div>
+
+          <h2>This site</h2>
+          <div class="list-row" id="fp-row">
+            <div class="list-name">Fingerprint guard<small id="fp-note">…</small></div>
+            <input type="checkbox" class="sw" id="fp-switch" aria-label="Fingerprint guard on this site" title="Add noise to canvas and audio readouts on this site">
+          </div>
+          <div class="tools-hint" id="fp-hint" hidden>Reload the page to apply.</div>
+
+          <h2>Filter lists</h2>
+          <div id="lists-box"></div>
+
+          <h2>Hidden by you here</h2>
+          <div id="user-rules-box"></div>
+          <button class="gel small" id="btn-clear-rules" hidden><span>Restore all</span></button>
+          <div class="tools-hint" id="rules-hint" hidden></div>
+
+          <button class="gel small" id="btn-reset"><span>Reset counters</span></button>
+        </div>
+
+        <button class="gel main" id="pc-flip-back-btn"><svg><use href="#i-back"/></svg><span>Back</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

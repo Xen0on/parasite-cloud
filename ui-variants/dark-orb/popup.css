@@ -1,0 +1,571 @@
+/* PARASITE CLOUD — POPUP ORB DESIGN ("dark-orb": metal oval, black display, green neon text) */
+
+@font-face {
+  font-family: 'Share Tech Mono';
+  src: url('ShareTechMono-Regular.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* The page is the TOOLBAR POPUP (opens under the extension icon). Chrome sizes a popup to its content,
+   so the size is fixed here: the orb (300x540) + the bubbles that stick out ~10px + 10px padding.
+   Chrome's limit for a popup is 800x600. */
+html, body { width: 340px; height: 560px; }
+
+body {
+  margin: 0;
+  padding: 10px;
+  /* Match the orb's metallic gradient so background blends seamlessly */
+  background: radial-gradient(ellipse at center, #aab0b6 0%, #8a9098 50%, #70757a 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Share Tech Mono', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ─── ROOT ─── (fixed design size) */
+.pc-popup-root {
+  width: 300px;
+  height: 540px;
+  flex: none;
+  position: relative;
+  overflow: visible;
+  user-select: none;
+}
+
+/* ─── CARD SWITCH (no 3D flip — more reliable in popup context) ─── */
+.pc-card-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.pc-card-front,
+.pc-card-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Front: visible by default */
+.pc-card-front {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* Back: hidden by default */
+.pc-card-back {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* When flipped: swap visibility */
+.pc-card-container.flipped .pc-card-front {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  z-index: 1;
+}
+.pc-card-container.flipped .pc-card-back {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* ─── MAIN ARTIFACT (OVAL CHASSIS) ─── */
+.pc-artifact {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 140px / 270px;
+  background: linear-gradient(135deg, #d8dce0 0%, #aab0b6 40%, #70757a 100%);
+  box-shadow:
+    inset 2px 2px 10px rgba(255,255,255,0.6),
+    inset -4px -4px 15px rgba(0,0,0,0.4),
+    0 8px 20px rgba(0,0,0,0.4);
+  border: 1px solid #888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 15px;
+}
+
+/* Green inner border glow */
+.pc-card-front::after,
+.pc-card-back::after {
+  content: '';
+  position: absolute;
+  top: 10px; bottom: 10px; left: 10px; right: 10px;
+  border-radius: 130px / 260px;
+  border: 2px solid rgba(0,255,0,0.4);
+  box-shadow: 0 0 10px rgba(0,255,0,0.5), inset 0 0 8px rgba(0,255,0,0.2);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── BIO-ORBS ─── */
+.bio-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f0f4f7, #9ca3a8, #555a5f);
+  box-shadow: 2px 5px 10px rgba(0,0,0,0.6), inset -2px -2px 8px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+.orb-l1 { width: 35px; height: 35px; top: 180px; left: -10px; }
+.orb-l2 { width: 25px; height: 25px; top: 155px; left: -3px; }
+.orb-l3 { width: 20px; height: 20px; top: 200px; left: -3px; }
+.orb-tr1 { width: 42px; height: 42px; top: 25px; right: -7px; }
+.orb-tr2 { width: 28px; height: 28px; top: 5px; right: 15px; }
+.orb-tr3 { width: 18px; height: 18px; top: 55px; right: 7px; }
+.orb-br1 { width: 48px; height: 48px; bottom: 35px; right: -10px; }
+.orb-br2 { width: 32px; height: 32px; bottom: 70px; right: 0; }
+.orb-br3 { width: 24px; height: 24px; bottom: 12px; right: 20px; }
+
+.orb-red-dot {
+  position: absolute;
+  bottom: 45px; right: 3px;
+  width: 12px; height: 12px;
+  background: radial-gradient(circle, #ff0000, #500);
+  border-radius: 50%;
+  box-shadow: 0 0 4px #f00;
+  z-index: 11;
+  animation: blinkRed 2s infinite;
+}
+
+/* Back orbs */
+.back-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #6a6a6a, #4a4a4a, #2a2a2a);
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.5), inset -1px -1px 5px rgba(0,0,0,0.4), 0 0 8px rgba(0,255,0,0.15);
+  z-index: 1;
+}
+.back-orb-1 { width: 28px; height: 28px; top: 50px; right: -8px; }
+.back-orb-2 { width: 20px; height: 20px; bottom: 70px; left: -5px; }
+.back-orb-3 { width: 16px; height: 16px; top: 35px; left: 8px; }
+
+/* ─── REACTOR CORE ─── */
+.reactor-socket {
+  width: 85px; height: 85px;
+  border-radius: 50%;
+  margin-top: 3px;
+  background: linear-gradient(180deg, #c0c5c9, #80858a);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 2px 2px 8px rgba(255,255,255,0.5);
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+  z-index: 5;
+  border: 1px solid #999;
+}
+
+.reactor-eye {
+  width: 65px; height: 65px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: inset 0 0 20px #000;
+  overflow: hidden;
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+  border: 3px solid #5a6065;
+}
+
+.plasma-energy {
+  position: absolute;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, #00ff00 0%, #004400 60%, #000 80%);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  animation: energyPulse 3s infinite alternate;
+  will-change: transform, opacity;
+}
+
+.cloud-symbol {
+  width: 42px; height: 42px;
+  z-index: 10;
+  filter: drop-shadow(0 0 8px #fff);
+  animation: floatIcon 4s infinite ease-in-out;
+  object-fit: contain;
+}
+
+/* ─── TITLE ─── */
+.pc-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-weight: 900;
+  font-size: 11px;
+  color: #111;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-top: 8px;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  z-index: 5;
+}
+.pc-title-back {
+  color: #0f0;
+  text-shadow: 0 0 8px rgba(0,255,0,0.5);
+}
+
+/* ─── DATA SCREEN ─── */
+.data-screen {
+  width: 215px;
+  flex-grow: 1;
+  margin: 8px 0;
+  background: #080a08;
+  border-radius: 15px;
+  border: 2px solid #444;
+  box-shadow: inset 0 0 15px #000;
+  padding: 10px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  color: #0f0;
+}
+.data-screen-clean {
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.screen-grid {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: radial-gradient(#0f0 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: 0.1;
+  pointer-events: none;
+  border-radius: 15px;
+}
+
+/* ─── THREAT BADGE ─── */
+.threat-badge {
+  display: flex;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: rgba(0,40,0,0.5);
+  border: 1px solid rgba(0,255,0,0.2);
+  margin-bottom: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #0f0;
+}
+
+/* ─── COUNTERS ─── */
+.main-counter-label {
+  font-size: 10px;
+  color: #484;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2px;
+}
+.main-counter-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 30px;
+  color: #0f0;
+  text-align: center;
+  text-shadow: 0 0 15px rgba(0,255,0,0.7);
+  margin: 4px 0;
+}
+
+/* ─── SITE / SESSION STATS ─── */
+.site-session-stats {
+  display: flex;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: rgba(0,40,0,0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(0,255,0,0.2);
+}
+.ss-item { display: flex; align-items: center; gap: 6px; }
+.ss-icon { font-size: 16px; }
+.ss-info { display: flex; flex-direction: column; }
+.ss-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px; color: #0f0; font-weight: bold; line-height: 1;
+}
+.ss-lbl { font-size: 7px; color: #484; letter-spacing: 1px; margin-top: 2px; }
+.ss-divider {
+  width: 1px; height: 25px;
+  background: linear-gradient(180deg, transparent, rgba(0,255,0,0.4), transparent);
+}
+
+/* ─── PROTECTION BADGES ─── */
+.protection-badges {
+  display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;
+  margin: 6px 0 2px;
+}
+.badge {
+  font-size: 8px; padding: 2px 6px; border-radius: 10px;
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 0.5px;
+}
+.badge-active {
+  background: rgba(0,80,0,0.5);
+  border: 1px solid rgba(0,200,0,0.4);
+  color: #8f8;
+}
+
+/* ─── QUICK STATUS ─── */
+.quick-status {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0,80,0,0.3);
+  border-radius: 20px;
+  border: 1px solid rgba(0,255,0,0.3);
+  margin-top: 6px;
+}
+.qs-icon { font-size: 12px; }
+.qs-text { font-size: 10px; color: #8f8; font-weight: 500; }
+
+/* ─── WHITELIST BUTTON ─── */
+.site-toggle-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,200,255,0.35);
+  background: rgba(0,30,50,0.5);
+  color: #5cf;
+  cursor: pointer;
+  z-index: 5;
+  margin-bottom: 4px;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+}
+.site-toggle-btn:hover {
+  background: rgba(0,60,90,0.6);
+  border-color: rgba(0,200,255,0.6);
+  box-shadow: 0 0 12px rgba(0,200,255,0.2);
+}
+.site-toggle-btn.whitelisted {
+  border-color: rgba(255,160,0,0.5);
+  background: rgba(60,30,0,0.5);
+  color: #fa0;
+}
+
+/* ─── DETAILS BUTTON ─── */
+.details-link-btn {
+  font-family: 'Share Tech Mono', monospace;
+  padding: 8px 18px;
+  border: 1px solid rgba(0,255,0,0.3);
+  border-radius: 15px;
+  background: transparent;
+  color: #0f0;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 8px;
+  z-index: 5;
+}
+.details-link-btn:hover {
+  background: rgba(0,255,0,0.1);
+  border-color: rgba(0,255,0,0.5);
+  box-shadow: 0 0 15px rgba(0,255,0,0.2);
+}
+
+/* ─── PROTECTING BUTTON ─── */
+.session-action-btn {
+  font-family: 'Share Tech Mono', monospace;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(180deg, #aaddaa, #55aa55);
+  font-weight: bold;
+  font-size: 13px;
+  color: #003300;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,255,0,0.4);
+  z-index: 5;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+.session-action-btn:hover {
+  filter: brightness(1.1);
+  transform: scale(1.03);
+}
+.session-action-btn.active {
+  animation: protectingPulse 2s infinite;
+}
+.session-action-btn.paused {
+  background: linear-gradient(180deg, #ffddaa, #cc9955);
+  color: #553300;
+  animation: pausedBlink 1.5s infinite;
+}
+
+/* ─── BACK SIDE — DETAILS ─── */
+.tracker-details-container {
+  flex: 1;
+  width: 215px;
+  margin: 8px 0;
+  padding: 12px;
+  background: rgba(8,10,8,0.9);
+  border-radius: 15px;
+  border: 2px solid #444;
+  box-shadow: inset 0 0 15px #000;
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.category-breakdown {
+  display: flex; flex-direction: column; gap: 5px;
+}
+.cat-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px;
+  background: rgba(0,60,0,0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(0,100,0,0.3);
+}
+.cat-icon { font-size: 13px; }
+.cat-name { flex: 1; font-size: 10px; color: #8f8; }
+.cat-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px; color: #0f0; font-weight: bold;
+}
+
+.details-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,0,0.3), transparent);
+  margin: 10px 0;
+}
+
+.popup-action-row {
+  display: flex; justify-content: center; gap: 8px; margin-top: 5px;
+}
+.popup-mini-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,255,0,0.3);
+  background: rgba(0,40,0,0.4);
+  color: #8f8;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.popup-mini-btn:hover {
+  background: rgba(0,80,0,0.5);
+  box-shadow: 0 0 10px rgba(0,255,0,0.2);
+}
+
+/* ─── QUICK ACTIONS (front) ─── */
+.quick-actions {
+  display: flex; gap: 6px; z-index: 5; margin-bottom: 6px;
+}
+.quick-actions .popup-mini-btn { padding: 5px 10px; }
+.quick-actions .popup-mini-btn.active-state {
+  border-color: rgba(255,160,0,0.5); background: rgba(60,30,0,0.5); color: #fa0;
+}
+
+/* ─── TOOLS (back): filter lists + user rules ─── */
+.tools-title {
+  font-size: 8px; letter-spacing: 1.5px; color: #6c6; margin: 2px 0 6px;
+}
+.tools-box { display: flex; flex-direction: column; gap: 4px; }
+.tools-hint { font-size: 8px; color: #fa6; margin-top: 6px; text-align: center; }
+.tools-empty { font-size: 9px; color: #686; padding: 4px 2px; }
+
+.list-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px;
+  background: rgba(0,60,0,0.25);
+  border: 1px solid rgba(0,100,0,0.3);
+  border-radius: 8px;
+}
+.list-row.off { opacity: 0.55; }
+.list-name { flex: 1; font-size: 10px; color: #8f8; line-height: 1.2; }
+.list-name small { display: block; font-size: 8px; color: #6a6; }
+
+/* toggle switch */
+.sw {
+  appearance: none; -webkit-appearance: none;
+  width: 28px; height: 15px; border-radius: 9px; background: #333;
+  position: relative; cursor: pointer; flex: none;
+  border: 1px solid #555; transition: background 0.2s;
+}
+.sw::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px;
+  border-radius: 50%; background: #bbb; transition: left 0.2s, background 0.2s;
+}
+.sw:checked { background: #0a7a44; border-color: #0f8; }
+.sw:checked::after { left: 15px; background: #fff; }
+.sw:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.rule-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 6px;
+  background: rgba(60,40,0,0.25);
+  border: 1px solid rgba(160,110,0,0.3);
+  border-radius: 6px;
+}
+.rule-sel {
+  flex: 1; min-width: 0; font-size: 8px; color: #fc8;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rule-x {
+  border: none; background: transparent; color: #f88; cursor: pointer; font-size: 11px; padding: 0 3px;
+}
+.rule-x:hover { color: #fff; }
+
+/* ─── FLIP BUTTON ─── */
+.flip-btn {
+  font-family: 'Share Tech Mono', monospace;
+  padding: 10px 22px;
+  border-radius: 20px;
+  border: 2px solid rgba(0,255,0,0.4);
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  color: #0f0;
+  cursor: pointer;
+  font-size: 11px;
+  z-index: 5;
+  margin-bottom: 10px;
+  margin-top: auto;
+  transition: all 0.3s;
+}
+.flip-btn:hover {
+  background: linear-gradient(180deg, #3a3a3a, #2a2a2a);
+  box-shadow: 0 0 20px rgba(0,255,0,0.4);
+  transform: scale(1.03);
+}
+
+/* ─── SCROLLBAR (back side) ─── */
+.tracker-details-container::-webkit-scrollbar { width: 4px; }
+.tracker-details-container::-webkit-scrollbar-track { background: transparent; }
+.tracker-details-container::-webkit-scrollbar-thumb {
+  background: rgba(0,255,0,0.3); border-radius: 2px;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes energyPulse {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes blinkRed {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+@keyframes protectingPulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(0,255,0,0.3); }
+  50%      { box-shadow: 0 4px 20px rgba(0,255,0,0.6); }
+}
+@keyframes pausedBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.7; }
+}

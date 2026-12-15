@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parasite Cloud — Privacy Policy</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: #0a0e14;
+      color: #c8d0d8;
+      line-height: 1.7;
+    }
+    h1 { color: #00ff88; font-size: 28px; margin-bottom: 8px; }
+    h2 { color: #00cc66; font-size: 20px; margin-top: 30px; }
+    .update { color: #668; font-size: 14px; margin-bottom: 30px; }
+    a { color: #00ff88; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: rgba(0,255,136,0.08);
+      border-left: 3px solid #00ff88;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="update">Parasite Cloud Browser Extension — Last updated: December 12, 2026</p>
+
+  <div class="highlight">
+    <strong>Summary:</strong> Parasite Cloud does not collect, store, transmit, or share any personal data. All processing happens entirely on your device.
+  </div>
+
+  <h2>1. Data Collection</h2>
+  <p>Parasite Cloud does <strong>not</strong> collect any data from its users. Specifically:</p>
+  <ul>
+    <li>No personal information is collected (name, email, IP address, etc.)</li>
+    <li>No browsing history is recorded or transmitted</li>
+    <li>No cookies are set by the extension</li>
+    <li>No analytics or telemetry data is sent anywhere</li>
+    <li>No third-party tracking scripts are included</li>
+  </ul>
+
+  <h2>2. Local Statistics</h2>
+  <p>The extension maintains a local counter of blocked requests (e.g., "42 trackers blocked"). This data is:</p>
+  <ul>
+    <li>Stored exclusively in your browser's local storage (<code>chrome.storage.local</code>)</li>
+    <li>Never transmitted to any external server</li>
+    <li>Fully deletable by you at any time via the "Reset Stats" button</li>
+    <li>Contains aggregate counts, plus per-site counts keyed by the domain of the page where trackers were blocked (so the popup can show "this site"). It never contains full URLs, page contents or personal data</li>
+    <li>Per-site counts are capped at 500 sites and are erased together with everything else by "Reset Stats"</li>
+    <li>In private (Incognito) windows, if you allow the extension to run there, the names of the sites you visit are never written to storage: their counts are kept in memory only and forgotten when the last private tab is closed</li>
+  </ul>
+  <p>When you use "Hide an element", the extension also stores, locally, the CSS selector of the element you chose together with the domain of the page (for example <code>#promo-box</code> on <code>example.com</code>), so it can be hidden on your next visit. These selectors never leave your browser and can be removed one by one or all at once in the extension popup. Your choices for filter lists, the pause timer and the per-site fingerprint-protection switch (including sites where it was switched off automatically after a bot-check page) are stored locally as well.</p>
+
+  <h2>3. Network Activity</h2>
+  <p>Parasite Cloud uses Chrome's <code>declarativeNetRequest</code> API to block network requests to known tracking, advertising, and fingerprinting domains. This blocking happens entirely within the browser engine — the extension never intercepts, reads, or stores the content of your web traffic.</p>
+  <p>The extension makes <strong>zero</strong> outbound network requests. It does not communicate with any external server.</p>
+
+  <h2>4. Permissions Explained</h2>
+  <ul>
+    <li><strong>storage</strong> — Save your settings and block counts locally</li>
+    <li><strong>alarms</strong> — Periodically save statistics to local storage</li>
+    <li><strong>tabs</strong> — Display per-tab block counts on the extension icon</li>
+    <li><strong>scripting</strong> — Switch the fingerprint guard and cosmetic filters off on whitelisted sites and while paused, and hide leftover ad slots on a page</li>
+    <li><strong>declarativeNetRequest</strong> — Block tracker/ad/malware network requests and strip tracking parameters from links</li>
+    <li><strong>declarativeNetRequestFeedback</strong> — Read which blocking rules matched on a page, to count blocked requests</li>
+    <li><strong>host_permissions (&lt;all_urls&gt;)</strong> — Required to block trackers on all websites</li>
+  </ul>
+
+  <h2>5. Third-Party Services</h2>
+  <p>Parasite Cloud does not use any third-party services, SDKs, or analytics platforms. The extension is fully self-contained.</p>
+  <p>Its blocking rules are converted, ahead of time, from public filter lists (EasyList, EasyPrivacy, Peter Lowe's list, URLhaus, StevenBlack hosts) and shipped inside the extension. The extension never downloads or updates anything at runtime; lists change only when a new version of the extension is released. Licences are listed in <code>THIRD_PARTY_LISTS.md</code>.</p>
+
+  <h2>6. Data Sharing</h2>
+  <p>We do not sell, trade, or transfer any user data to third parties. There is no data to share — nothing is collected.</p>
+
+  <h2>7. Children's Privacy</h2>
+  <p>The extension does not knowingly collect data from anyone, including children under 13.</p>
+
+  <h2>8. Changes to This Policy</h2>
+  <p>If this privacy policy is updated, the changes will be reflected on this page with an updated date. The core commitment — no data collection — will not change.</p>
+
+  <h2>9. Contact</h2>
+  <p>Parasite Cloud is open source (GPLv3), so you can check all of the above yourself. For questions about this privacy policy, open an issue at <a href="https://github.com/Xen0on/parasite-cloud/issues" target="_blank" rel="noopener">github.com/Xen0on/parasite-cloud</a>.</p>
+</body>
+</html>

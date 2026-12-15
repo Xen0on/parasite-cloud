@@ -1,0 +1,23 @@
+# build output / downloads / Chrome-generated
+dist/
+lists-cache/
+_metadata/
+node_modules/
+build-rules.report.json
+
+# local tooling state and internal notes (not part of the extension)
+.claude/
+.agent/
+
+# e2e outputs: screenshots, logs and measurement results (some contain browsing data and your public IP)
+e2e/*.png
+e2e/*.log
+e2e/*.txt
+e2e/shots/
+e2e/results-*.json
+e2e/perf-*.json
+e2e/resources-*.json
+e2e/leak-*.json
+e2e/creep-*.json
+e2e/disconnect*.json
+e2e/package-lock.json

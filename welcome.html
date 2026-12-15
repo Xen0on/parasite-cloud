@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Parasite Cloud</title>
+  <style>
+    /* Same look as the popup ("glass-orb", popup.css): polished rim, brushed metal, pale glass. Static: no animations. */
+    @font-face { font-family: 'Audiowide'; src: url('fonts/Audiowide-Regular.ttf'); }
+    @font-face { font-family: 'Varela Round'; src: url('fonts/VarelaRound-Regular.ttf'); }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --ink: #12452a; --ink-2: #3a6a4d; --display: 'Audiowide', 'Segoe UI', sans-serif; }
+
+    body {
+      padding: 44px 40px 56px;
+      overflow-x: hidden;
+      background: #cdd3d7 linear-gradient(#eef1f3, #cdd3d7 900px) no-repeat;
+      font: 15px/1.6 'Varela Round', 'Segoe UI', sans-serif;
+      color: var(--ink);
+    }
+
+    /* ─── METAL BODY ─── */
+    .chassis {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 46px 46px 40px;
+      border-radius: 96px;
+      border: 1px solid #4d5559;
+      background: linear-gradient(172deg, #f8fafb 0%, #8b9499 5%, #eef1f3 10%, #6a7378 18%, #ffffff 27%, #8d969b 38%, #d5dbde 48%, #5c656a 58%, #ffffff 68%, #7b858a 80%, #e4e8ea 90%, #6f787d 100%);
+      box-shadow: inset 0 0 3px 1px rgba(255,255,255,0.8), 0 4px 16px rgba(20,30,35,0.45);
+    }
+    .chassis::before {
+      content: ''; position: absolute; inset: 16px; border-radius: 80px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 1px, rgba(30,40,45,0.05) 1px 2px, transparent 2px 3px),
+        linear-gradient(118deg, #9aa3a8 0%, #dfe4e7 18%, #f7f9fa 30%, #b9c1c5 43%, #a0a9ae 52%, #d3dadd 63%, #f1f4f5 72%, #adb5ba 86%, #7f888d 100%);
+      box-shadow: inset 0 4px 10px rgba(15,25,30,0.5), inset 0 -2px 4px rgba(255,255,255,0.6);
+    }
+    .chassis > * { position: relative; }
+    .chassis::after {
+      content: ''; position: absolute; inset: 15px; pointer-events: none;
+      border-radius: 81px; border: 2px solid #7fdc5c;
+      box-shadow: 0 0 7px rgba(110,220,70,0.7), inset 0 0 6px rgba(110,220,70,0.35);
+    }
+    .chassis > .bio-orb, .chassis > .orb-red-dot { position: absolute; border-radius: 50%; z-index: 1; }
+    .bio-orb { background: radial-gradient(circle at 34% 26%, #fff 0 9%, #dfe5e8 24%, #929ba0 50%, #454e53 74%, #a9b2b7 100%); box-shadow: 1px 3px 6px rgba(0,0,0,0.5); }
+    .orb-tr1 { width: 74px; height: 74px; top: 34px; right: -20px; }
+    .orb-tr2 { width: 48px; height: 48px; top: -8px; right: 36px; }
+    .orb-tr3 { width: 30px; height: 30px; top: 100px; right: -24px; }
+    .orb-l1 { width: 60px; height: 60px; top: 300px; left: -26px; }
+    .orb-l2 { width: 40px; height: 40px; top: 264px; left: -14px; }
+    .orb-l3 { width: 30px; height: 30px; top: 350px; left: -12px; }
+    .orb-br1 { width: 84px; height: 84px; bottom: 60px; right: -26px; }
+    .orb-br2 { width: 54px; height: 54px; bottom: 130px; right: -24px; }
+    .orb-br3 { width: 38px; height: 38px; bottom: 18px; right: 22px; }
+    .orb-red-dot { width: 18px; height: 18px; bottom: 84px; right: -4px; background: radial-gradient(circle at 35% 30%, #ff9a8a, #e00 50%, #700); }
+
+    /* ─── HEADER ─── */
+    .hero { text-align: center; margin-bottom: 26px; }
+    .reactor {
+      width: 128px; height: 128px; margin: 0 auto 14px; border-radius: 50%; border: 14px solid transparent;
+      background:
+        radial-gradient(ellipse 60% 34% at 50% 16%, rgba(255,255,255,0.7), transparent) padding-box,
+        radial-gradient(circle at 50% 60%, #8dff4a 0%, #1f9c1a 48%, #063f0c 75%) padding-box,
+        conic-gradient(from 210deg, #f6f8f9, #7f898e 12%, #dfe4e7 24%, #5f686d 36%, #ffffff 50%, #8a9398 62%, #4f585d 74%, #d9dfe2 88%, #f6f8f9) border-box;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 0 0 1px #4b5357;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .reactor img { width: 74px; height: 74px; }
+    h1 { font: 34px/1.2 var(--display); color: #20302a; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .hero p { font-size: 17px; color: #2c3a33; }
+
+    /* ─── GLASS PANES ─── */
+    .glass {
+      position: relative; z-index: 2;
+      margin-bottom: 18px; padding: 24px 30px 26px;
+      border-radius: 30px; border: 1px solid #6f7f77;
+      background: linear-gradient(180deg, #ffffff 0, #f3fcf1 60px, #e4f6e1 200px, #e9f9e5 100%);
+      box-shadow: inset 0 2px 7px rgba(20,60,35,0.3), 0 1px 0 rgba(255,255,255,0.8);
+    }
+    h2 { font: 21px/1.3 var(--display); color: #17783a; }
+    .lead { max-width: 62ch; margin-bottom: 12px; }
+    .lead.last { margin: 4px 0 0; }
+
+    .row { display: grid; grid-template-columns: 196px 1fr; gap: 4px 26px; padding: 15px 0; border-top: 1px solid rgba(40,110,60,0.22); }
+    .row:last-child { padding-bottom: 0; }
+    dt { font: 16px/1.5 var(--display); }
+    dt small { display: block; font: 13px/1.35 'Varela Round', 'Segoe UI', sans-serif; color: var(--ink-2); }
+    dd { max-width: 64ch; }
+    dd p + p { margin-top: 7px; }
+    .eg { font-size: 13.5px; color: var(--ink-2); }
+    .act { position: relative; padding-left: 19px; color: #0b5a26; }
+    .act::before {
+      content: ''; position: absolute; left: 1px; top: 7px; width: 10px; height: 10px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f4ffe0, #7be33a 45%, #2f9a10); box-shadow: 0 0 0 1px rgba(20,70,10,0.45);
+    }
+
+    .step { display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(40,110,60,0.22); }
+    h2 + .step { border-top: 0; }
+    .step:last-child { padding-bottom: 0; }
+    .step-num {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; font: 15px/36px var(--display); text-align: center; color: #20302a;
+      background: conic-gradient(from 210deg, #ffffff, #aab3b8 12%, #eef1f3 26%, #a0a9ae 40%, #ffffff 52%, #b3bcc1 66%, #98a2a7 78%, #e9edef 90%, #ffffff); box-shadow: inset 0 0 0 1px #5f686d, 0 2px 4px rgba(0,0,0,0.4);
+    }
+    h3 { font: 16px/1.4 var(--display); }
+    .step p { max-width: 66ch; }
+    /* the names of the orb's buttons, drawn like the buttons */
+    .key {
+      display: inline-block; padding: 0 11px; border-radius: 12px; font-size: 13.5px; line-height: 22px; white-space: nowrap;
+      border: 1px solid #4f585d; color: #0e2417; text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+      background: linear-gradient(#ffffff 0%, #d9dfe2 20%, #b3bcc1 48%, #98a2a7 50%, #bcc5c9 72%, #f3f6f7 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65), 0 1px 2px rgba(0,0,0,0.4);
+    }
+    .closing { text-align: center; color: #20302a; font-size: 16px; }
+    .tip { margin-top: 4px; font-size: 15px; }
+    .tip a { color: #0b4f22; text-underline-offset: 3px; }
+    .tip a:focus-visible { outline: 2px solid #0b6b2a; outline-offset: 3px; border-radius: 3px; }
+
+    @media (max-width: 760px) {
+      body { padding: 22px 12px 30px; }
+      .chassis { padding: 36px 22px 28px; border-radius: 60px; }
+      .chassis::before { inset: 10px; border-radius: 50px; }
+      .chassis::after { inset: 9px; border-radius: 51px; }
+      .glass { padding: 20px 18px 22px; border-radius: 24px; }
+      .row { grid-template-columns: 1fr; }
+      .closing { padding: 0 38px; }
+      h1 { font-size: 27px; } h2 { font-size: 19px; }
+      .orb-l1, .orb-l2, .orb-l3, .orb-br2, .orb-br3, .orb-tr3 { display: none; }
+      .orb-tr1 { width: 50px; height: 50px; right: -8px; }
+      .orb-tr2 { width: 34px; height: 34px; right: 36px; }
+      .orb-br1 { width: 50px; height: 50px; right: -8px; bottom: 28px; }
+      .orb-red-dot { width: 12px; height: 12px; right: 8px; bottom: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="chassis">
+    <div class="bio-orb orb-tr1"></div><div class="bio-orb orb-tr2"></div><div class="bio-orb orb-tr3"></div>
+    <div class="bio-orb orb-l1"></div><div class="bio-orb orb-l2"></div><div class="bio-orb orb-l3"></div>
+    <div class="bio-orb orb-br1"></div><div class="bio-orb orb-br2"></div><div class="bio-orb orb-br3"></div>
+    <div class="orb-red-dot"></div>
+
+    <header class="hero">
+      <div class="reactor"><img src="icons/icon128.png" alt=""></div>
+      <h1>Parasite Cloud</h1>
+      <p>Installed. It's already running.</p>
+    </header>
+
+    <section class="glass">
+      <h2>What it does</h2>
+      <p class="lead">Nothing to set up. From now on, on every page:</p>
+      <dl>
+        <div class="row"><dt>Network</dt><dd>15,000+ rules. Ads, trackers, session recorders, miners and known malware hosts get cut off before they load.</dd></div>
+        <div class="row"><dt>Fingerprint</dt><dd>Scrambles canvas and audio readouts a little, so sites have a harder time recognising your browser. Also sends the Global Privacy Control signal. You can turn it off per site.</dd></div>
+        <div class="row"><dt>Cosmetic</dt><dd>Removes the blank boxes that blocked ads leave behind. Anything else in your way, get rid of it with "Hide element".</dd></div>
+        <div class="row"><dt>Cookies</dt><dd>Clicks "Reject all" or "Only necessary" on cookie banners. Never "Accept".</dd></div>
+      </dl>
+    </section>
+
+    <section class="glass">
+      <h2>What gets blocked</h2>
+      <p class="lead">The orb sorts everything it blocks into seven groups. Here's what is in each one.</p>
+      <dl>
+        <div class="row">
+          <dt>Ads<small>ad networks, ad exchanges</small></dt>
+          <dd>
+            <p>Banners, video ads, the "recommended for you" boxes under articles. Before one shows up, the page runs an auction: your IP, the page you're on and an ad ID go out to a long list of bidders. They all get to keep that, including the ones that lose.</p>
+            <p class="eg">Google Ads (DoubleClick), Criteo, Taboola, Outbrain, Amazon Ads, Xandr, The Trade Desk, PubMatic</p>
+            <p class="act">Blocked before it loads. The empty slot gets hidden too.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Trackers<small>analytics, marketing tags, data brokers</small></dt>
+          <dd>
+            <p>Scripts that log which pages you open, how long you stay, where you came from and what you click, all tied to an ID in a cookie. Data brokers then match that ID against IDs from other sites until it adds up to one profile. Error monitors like Sentry land here too, plus anything from the block lists that doesn't fit another group.</p>
+            <p class="eg">Google Analytics, Tag Manager, Adobe Analytics, Segment, Mixpanel, Amplitude, HubSpot, Bing UET, BlueKai, LiveRamp</p>
+            <p class="act">Blocked. Google Analytics and Tag Manager get swapped for empty local dummies, because some pages break when those are simply missing.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Recorders<small>session replay</small></dt>
+          <dd>
+            <p>These record your visit so someone can watch it back like a video: mouse, clicks, scrolling. Depending on how the site set it up, also what you type into forms, including the bits you deleted before hitting send. Product-tour tools like Pendo and WalkMe log the same things, so they're in here as well.</p>
+            <p class="eg">Hotjar, Microsoft Clarity, FullStory, LogRocket, Mouseflow, Smartlook, Crazy Egg, Contentsquare</p>
+            <p class="act">Script blocked, so nothing gets recorded.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Popups<small>push prompts, newsletter overlays</small></dt>
+          <dd>
+            <p>Not pop-up windows. This is the stuff a site rents from another company and drops on top of the page: "allow notifications?" prompts and "subscribe to our newsletter" overlays. Each one brings its own scripts from its own servers, so that's one more company that knows you were there.</p>
+            <p class="eg">OneSignal, PushEngage, OptinMonster, Privy, Sumo, Sleeknote, Wisepops, Justuno</p>
+            <p class="act">Scripts blocked. Cookie banners are a different story: they're allowed to load, so auto-reject can click "Reject all" for you. Support chats are left alone.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Miners<small>cryptojacking</small></dt>
+          <dd>
+            <p>Code that mines cryptocurrency on your CPU for somebody else, for as long as the tab stays open. You notice it as a loud fan, a dying battery and a slow computer. Coinhive, the original, shut down in 2019. The clones are still around.</p>
+            <p class="eg">Coinhive, CryptoLoot, CoinIMP, JSEcoin, DeepMiner</p>
+            <p class="act">Blocked before it starts.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Fingerprint<small>device fingerprinting</small></dt>
+          <dd>
+            <p>Recognising your browser without cookies. A script checks how your graphics card draws a hidden image, how your audio hardware handles a test tone, your screen size, fonts, time zone and more. Put together, that's an ID that survives clearing cookies and private windows. A lot of these companies sell it as fraud or bot protection, which is why you find them on shops and banks.</p>
+            <p class="eg">FingerprintJS, ThreatMetrix, Sift, Forter, Riskified, Kount, iovation</p>
+            <p class="act">Their scripts are blocked. Whatever slips through gets slightly noisy canvas and audio readouts from the guard, so the result is different on every page load. Bot checks (DataDome, PerimeterX, Cloudflare) are not blocked, because that just locks you out of the site. If a site answers with a bot check anyway, the guard switches itself off there. You can also do that yourself, per site, under Details.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Social<small>social network pixels</small></dt>
+          <dd>
+            <p>Invisible snippets that report back to a social network: which pages you looked at, what went into the basket, what you bought. No "share" button needed, it happens just by loading the page. The network uses it to target ads at you later.</p>
+            <p class="eg">Meta Pixel (Facebook, Instagram), TikTok Pixel, X Ads, LinkedIn Insight Tag, Pinterest Tag, Snap Pixel, Reddit Pixel</p>
+            <p class="act">Blocked. "Log in with Facebook" keeps working: only the tracking part of Facebook's script is cut out.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Malware<small>counted under Trackers</small></dt>
+          <dd>
+            <p>Servers that URLhaus (abuse.ch) had flagged for spreading malware when this version was built, plus adware hosts from the StevenBlack list.</p>
+            <p class="act">Blocked.</p>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Link codes<small>not counted</small></dt>
+          <dd>
+            <p>utm_source, fbclid, gclid and the like: the tags stuck onto a link so the site knows which ad or post sent you.</p>
+            <p class="act">Stripped from the address when you open the link.</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="glass">
+      <h2>How to use</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>It's already on</h3>
+          <p>Works on every page. The number on the icon is how many requests got blocked on the current one.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Click the icon</h3>
+          <p>The orb opens with the counters. <span class="key">Details</span> has the seven groups, the fingerprint switch for the current site and the filter lists.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Site looks broken?</h3>
+          <p><span class="key">Whitelist this site</span> turns everything off for that domain. <span class="key">Pause 1h</span> turns it off everywhere for an hour. Reload the page after either.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Something still in the way?</h3>
+          <p><span class="key">Hide element</span>, then click the thing. It stays hidden on that site. You can undo it in the details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2>Nothing leaves your machine</h2>
+      <p class="lead last">No account, no analytics, no server. The extension makes no network requests of its own.</p>
+    </section>
+
+    <p class="closing">That's it. You can close this tab.</p>
+    <p class="closing tip">If you like Parasite Cloud, you can <a href="https://ko-fi.com/martixnavrot" target="_blank" rel="noopener noreferrer">leave a tip on Ko-fi</a>.</p>
+  </main>
+</body>
+</html>

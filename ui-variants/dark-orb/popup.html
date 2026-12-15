@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parasite Cloud</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pc-popup-root">
+    <div class="pc-card-container" id="pc-card">
+
+      <!-- FRONT SIDE -->
+      <div class="pc-card-front pc-artifact">
+
+        <div class="bio-orb orb-l1"></div><div class="bio-orb orb-l2"></div><div class="bio-orb orb-l3"></div>
+        <div class="bio-orb orb-tr1"></div><div class="bio-orb orb-tr2"></div><div class="bio-orb orb-tr3"></div>
+        <div class="bio-orb orb-br1"></div><div class="bio-orb orb-br2"></div><div class="bio-orb orb-br3"></div>
+        <div class="orb-red-dot"></div>
+
+        <div class="pc-title">PARASITE_CLOUD</div>
+
+        <div class="reactor-socket">
+          <div class="reactor-eye">
+            <div class="plasma-energy"></div>
+            <img src="icons/icon48.png" class="cloud-symbol" alt="Cloud">
+          </div>
+        </div>
+
+        <div class="data-screen data-screen-clean">
+          <div class="screen-grid"></div>
+
+          <div class="threat-badge">
+            <span id="pc-threat-emoji">🟢</span>
+            <span id="pc-threat-label">CLEAN</span>
+          </div>
+
+          <div class="main-counter-label">THREATS BLOCKED</div>
+          <div class="main-counter-val" id="pc-blocked-display">0</div>
+
+          <div class="site-session-stats">
+            <div class="ss-item">
+              <div class="ss-icon">🌐</div>
+              <div class="ss-info">
+                <div class="ss-val" id="val-site-blocked">0</div>
+                <div class="ss-lbl">THIS SITE</div>
+              </div>
+            </div>
+            <div class="ss-divider"></div>
+            <div class="ss-item">
+              <div class="ss-icon">📊</div>
+              <div class="ss-info">
+                <div class="ss-val" id="val-session-blocked">0</div>
+                <div class="ss-lbl">TOTAL SESSION</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="protection-badges">
+            <span class="badge badge-active">🛡️ Network</span>
+            <span class="badge badge-active">🎨 Cosmetic</span>
+            <span class="badge badge-active">🔒 Fingerprint</span>
+          </div>
+
+          <div class="quick-status">
+            <span class="qs-icon" id="qs-icon">🛡️</span>
+            <span class="qs-text" id="qs-text">Protection active</span>
+          </div>
+        </div>
+
+        <button class="site-toggle-btn" id="pc-site-toggle">🌐 Whitelist This Site</button>
+
+        <div class="quick-actions">
+          <button class="popup-mini-btn" id="btn-picker" title="Click any element on the page to hide it for good">🎯 Hide element</button>
+          <button class="popup-mini-btn" id="btn-pause" title="Switch protection off for one hour">⏸ Pause 1h</button>
+        </div>
+
+        <button class="details-link-btn" id="pc-details-btn">📋 View Details →</button>
+
+        <button class="session-action-btn active" id="pc-protect-btn">🦠 PROTECTING...</button>
+      </div>
+
+      <!-- BACK SIDE -->
+      <div class="pc-card-back pc-artifact">
+
+        <div class="back-orb back-orb-1"></div>
+        <div class="back-orb back-orb-2"></div>
+        <div class="back-orb back-orb-3"></div>
+
+        <div class="pc-title pc-title-back">DETAILS &amp; TOOLS</div>
+
+        <div class="tracker-details-container">
+          <div class="category-breakdown">
+            <div class="cat-row"><span class="cat-icon">🎯</span><span class="cat-name">Ads</span><span class="cat-val" id="val-ads">0</span></div>
+            <div class="cat-row"><span class="cat-icon">📊</span><span class="cat-name">Trackers</span><span class="cat-val" id="val-trackers">0</span></div>
+            <div class="cat-row"><span class="cat-icon">🎥</span><span class="cat-name">Recorders</span><span class="cat-val" id="val-recorders">0</span></div>
+            <div class="cat-row"><span class="cat-icon">🍪</span><span class="cat-name">Popups</span><span class="cat-val" id="val-popups">0</span></div>
+            <div class="cat-row"><span class="cat-icon">⛏️</span><span class="cat-name">Miners</span><span class="cat-val" id="val-miners">0</span></div>
+            <div class="cat-row"><span class="cat-icon">🔒</span><span class="cat-name">Fingerprint</span><span class="cat-val" id="val-fingerprint">0</span></div>
+            <div class="cat-row"><span class="cat-icon">👤</span><span class="cat-name">Social</span><span class="cat-val" id="val-social">0</span></div>
+          </div>
+
+          <div class="details-divider"></div>
+
+          <div class="tools-title">THIS SITE</div>
+          <div class="list-row" id="fp-row">
+            <div class="list-name">Fingerprint protection<small id="fp-note">…</small></div>
+            <input type="checkbox" class="sw" id="fp-switch" title="Add noise to canvas and audio readouts on this site">
+          </div>
+          <div class="tools-hint" id="fp-hint" hidden>Reload the page to apply.</div>
+
+          <div class="details-divider"></div>
+
+          <div class="tools-title">FILTER LISTS</div>
+          <div id="lists-box" class="tools-box"></div>
+
+          <div class="details-divider"></div>
+
+          <div class="tools-title">HIDDEN BY YOU ON THIS SITE</div>
+          <div id="user-rules-box" class="tools-box"></div>
+          <div class="popup-action-row" id="rules-actions" hidden>
+            <button class="popup-mini-btn" id="btn-clear-rules">↩ Restore all</button>
+          </div>
+          <div class="tools-hint" id="rules-hint" hidden></div>
+
+          <div class="details-divider"></div>
+
+          <div class="popup-action-row">
+            <button class="popup-mini-btn" id="btn-reset">🔄 Reset Stats</button>
+          </div>
+        </div>
+
+        <button class="flip-btn" id="pc-flip-back-btn">← BACK</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

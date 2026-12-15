@@ -1,0 +1,38 @@
+[
+ {
+  "id": "easylist",
+  "path": "rulesets/easylist.json",
+  "short": "EasyList",
+  "label": "EasyList + Peter Lowe (ads)",
+  "category": "ads",
+  "count": 3917,
+  "allowMax": 515
+ },
+ {
+  "id": "easyprivacy",
+  "path": "rulesets/easyprivacy.json",
+  "short": "EasyPrivacy",
+  "label": "EasyPrivacy (trackers)",
+  "category": "analytics",
+  "count": 9235,
+  "allowMax": 849
+ },
+ {
+  "id": "malware",
+  "path": "rulesets/malware.json",
+  "short": "URLhaus",
+  "label": "URLhaus (malware hosts)",
+  "category": "trackers",
+  "count": 1588,
+  "allowMax": 0
+ },
+ {
+  "id": "hosts",
+  "path": "rulesets/hosts.json",
+  "short": "StevenBlack",
+  "label": "StevenBlack unified hosts (adware, malware)",
+  "category": "trackers",
+  "count": 83,
+  "allowMax": 0
+ }
+]
