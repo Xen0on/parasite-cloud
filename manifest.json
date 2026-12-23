@@ -1,0 +1,104 @@
+{
+  "manifest_version": 3,
+  "name": "Parasite Cloud",
+  "version": "9.9.1",
+  "description": "Blocks ads and trackers, rejects cookie banners and guards your browser fingerprint. Everything stays on your computer.",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocker_rules",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "rulesets/easylist.json"
+      },
+      {
+        "id": "easyprivacy",
+        "enabled": true,
+        "path": "rulesets/easyprivacy.json"
+      },
+      {
+        "id": "annoyances",
+        "enabled": true,
+        "path": "rulesets/annoyances.json"
+      },
+      {
+        "id": "malware",
+        "enabled": true,
+        "path": "rulesets/malware.json"
+      },
+      {
+        "id": "hosts",
+        "enabled": true,
+        "path": "rulesets/hosts.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "Parasite Cloud",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "cosmetic.js",
+        "consent.js",
+        "challenge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*/index.html?hasCsp=true&message_id=*"
+      ],
+      "js": [
+        "consent-frame.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "stubs/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
+}

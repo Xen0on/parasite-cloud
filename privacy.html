@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parasite Cloud: Privacy Policy</title>
+  <link rel="icon" href="icons/icon32.png">
+  <style>
+    /* Same look as the popup and the welcome page: polished rim, brushed metal, pale glass. Static: no animations. */
+    @font-face { font-family: 'Audiowide'; src: url('fonts/Audiowide-Regular.ttf'); }
+    @font-face { font-family: 'Varela Round'; src: url('fonts/VarelaRound-Regular.ttf'); }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --ink: #12452a; --ink-2: #3a6a4d; --display: 'Audiowide', 'Segoe UI', sans-serif; }
+
+    body {
+      padding: 44px 40px 56px;
+      overflow-x: hidden;
+      background: #cdd3d7 linear-gradient(#eef1f3, #cdd3d7 900px) no-repeat;
+      font: 15px/1.6 'Varela Round', 'Segoe UI', sans-serif;
+      color: var(--ink);
+    }
+
+    .chassis {
+      position: relative; max-width: 860px; margin: 0 auto; padding: 46px 46px 40px;
+      border-radius: 96px; border: 1px solid #4d5559;
+      background: linear-gradient(172deg, #f8fafb 0%, #8b9499 5%, #eef1f3 10%, #6a7378 18%, #ffffff 27%, #8d969b 38%, #d5dbde 48%, #5c656a 58%, #ffffff 68%, #7b858a 80%, #e4e8ea 90%, #6f787d 100%);
+      box-shadow: inset 0 0 3px 1px rgba(255,255,255,0.8), 0 4px 16px rgba(20,30,35,0.45);
+    }
+    .chassis::before {
+      content: ''; position: absolute; inset: 16px; border-radius: 80px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 1px, rgba(30,40,45,0.05) 1px 2px, transparent 2px 3px),
+        linear-gradient(118deg, #9aa3a8 0%, #dfe4e7 18%, #f7f9fa 30%, #b9c1c5 43%, #a0a9ae 52%, #d3dadd 63%, #f1f4f5 72%, #adb5ba 86%, #7f888d 100%);
+      box-shadow: inset 0 4px 10px rgba(15,25,30,0.5), inset 0 -2px 4px rgba(255,255,255,0.6);
+    }
+    .chassis > * { position: relative; }
+    .chassis::after {
+      content: ''; position: absolute; inset: 15px; pointer-events: none;
+      border-radius: 81px; border: 2px solid #7fdc5c;
+      box-shadow: 0 0 7px rgba(110,220,70,0.7), inset 0 0 6px rgba(110,220,70,0.35);
+    }
+    .chassis > .bio-orb, .chassis > .orb-red-dot { position: absolute; border-radius: 50%; z-index: 1; }
+    .bio-orb { background: radial-gradient(circle at 34% 26%, #fff 0 9%, #dfe5e8 24%, #929ba0 50%, #454e53 74%, #a9b2b7 100%); box-shadow: 1px 3px 6px rgba(0,0,0,0.5); }
+    .orb-tr1 { width: 74px; height: 74px; top: 34px; right: -20px; }
+    .orb-tr2 { width: 48px; height: 48px; top: -8px; right: 36px; }
+    .orb-l1 { width: 60px; height: 60px; top: 300px; left: -26px; }
+    .orb-l2 { width: 40px; height: 40px; top: 264px; left: -14px; }
+    .orb-br1 { width: 84px; height: 84px; bottom: 60px; right: -26px; }
+    .orb-br2 { width: 38px; height: 38px; bottom: 18px; right: 22px; }
+    .orb-red-dot { width: 18px; height: 18px; bottom: 84px; right: -4px; background: radial-gradient(circle at 35% 30%, #ff9a8a, #e00 50%, #700); }
+
+    .hero { text-align: center; margin-bottom: 26px; }
+    .reactor {
+      width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 50%; border: 12px solid transparent;
+      background:
+        radial-gradient(ellipse 60% 34% at 50% 16%, rgba(255,255,255,0.7), transparent) padding-box,
+        radial-gradient(circle at 50% 60%, #8dff4a 0%, #1f9c1a 48%, #063f0c 75%) padding-box,
+        conic-gradient(from 210deg, #f6f8f9, #7f898e 12%, #dfe4e7 24%, #5f686d 36%, #ffffff 50%, #8a9398 62%, #4f585d 74%, #d9dfe2 88%, #f6f8f9) border-box;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 0 0 1px #4b5357;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .reactor img { width: 58px; height: 58px; }
+    h1 { font: 32px/1.2 var(--display); color: #20302a; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .hero p { font-size: 15px; color: #2c3a33; margin-top: 4px; }
+
+    .glass {
+      position: relative; z-index: 2;
+      margin-bottom: 18px; padding: 22px 30px 24px;
+      border-radius: 30px; border: 1px solid #6f7f77;
+      background: linear-gradient(180deg, #ffffff 0, #f3fcf1 60px, #e4f6e1 200px, #e9f9e5 100%);
+      box-shadow: inset 0 2px 7px rgba(20,60,35,0.3), 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .summary { font-size: 17px; text-align: center; color: #0b5a26; }
+    h2 { font: 19px/1.3 var(--display); color: #17783a; margin-bottom: 8px; }
+    p { max-width: 70ch; }
+    p + p, ul + p, p + ul { margin-top: 10px; }
+    ul { list-style: none; }
+    li { position: relative; padding: 4px 0 4px 21px; max-width: 70ch; }
+    li::before {
+      content: ''; position: absolute; left: 2px; top: 12px; width: 9px; height: 9px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f4ffe0, #7be33a 45%, #2f9a10); box-shadow: 0 0 0 1px rgba(20,70,10,0.45);
+    }
+    code { font: 13px Consolas, 'Courier New', monospace; color: #23402c; background: rgba(255,255,255,0.7); border: 1px solid rgba(40,110,60,0.25); border-radius: 6px; padding: 0 5px; }
+    dl { margin-top: 4px; }
+    .row { display: grid; grid-template-columns: 250px 1fr; gap: 2px 22px; padding: 10px 0; border-top: 1px solid rgba(40,110,60,0.22); }
+    .row:first-child { border-top: 0; }
+    .row:last-child { padding-bottom: 0; }
+    a { color: #0b4f22; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid #0b6b2a; outline-offset: 3px; border-radius: 3px; }
+
+    @media (max-width: 760px) {
+      body { padding: 22px 12px 30px; }
+      .chassis { padding: 36px 22px 28px; border-radius: 60px; }
+      .chassis::before { inset: 10px; border-radius: 50px; }
+      .chassis::after { inset: 9px; border-radius: 51px; }
+      .glass { padding: 18px 18px 20px; border-radius: 24px; }
+      .row { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; } h2 { font-size: 17px; }
+      .orb-l1, .orb-l2, .orb-br2 { display: none; }
+      .orb-tr1 { width: 50px; height: 50px; right: -8px; }
+      .orb-tr2 { width: 34px; height: 34px; right: 36px; }
+      .orb-br1 { width: 50px; height: 50px; right: -8px; bottom: 28px; }
+      .orb-red-dot { width: 12px; height: 12px; right: 8px; bottom: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="chassis">
+    <div class="bio-orb orb-tr1"></div><div class="bio-orb orb-tr2"></div>
+    <div class="bio-orb orb-l1"></div><div class="bio-orb orb-l2"></div>
+    <div class="bio-orb orb-br1"></div><div class="bio-orb orb-br2"></div>
+    <div class="orb-red-dot"></div>
+
+    <header class="hero">
+      <div class="reactor"><img src="icons/icon128.png" alt=""></div>
+      <h1>Privacy Policy</h1>
+      <p class="update">Parasite Cloud browser extension. Last updated: December 23, 2026</p>
+    </header>
+
+    <section class="glass">
+      <p class="summary">Parasite Cloud sends nothing anywhere. What it needs to remember, such as your settings and block counters, stays on your device.</p>
+    </section>
+
+    <section class="glass">
+      <h2>1. Nothing leaves your device</h2>
+      <p>The author of Parasite Cloud receives <strong>no</strong> data about you:</p>
+      <ul>
+        <li>The extension never asks for or reads your name, email or other personal details</li>
+        <li>No browsing history is sent anywhere. The only trace of the sites you visit is described in section 2, and it stays on your device</li>
+        <li>No cookies are set by the extension</li>
+        <li>No analytics or telemetry is sent anywhere</li>
+        <li>No third-party tracking scripts are included</li>
+      </ul>
+    </section>
+
+    <section class="glass">
+      <h2>2. What is kept on your device</h2>
+      <p>The extension keeps a local counter of blocked requests (for example "42 blocked on this site"). This data is:</p>
+      <ul>
+        <li>Stored only in your browser's local storage (<code>chrome.storage.local</code>)</li>
+        <li>Never transmitted to any server</li>
+        <li>Erased whenever you click "Reset counters"</li>
+        <li>Made of total counts, plus counts per site, keyed by the domain of the page where something was blocked (so the popup can show "this site"). This means the extension keeps, on your device only, the names of sites where it blocked something. It does not keep full addresses, page titles, visit times or page contents</li>
+        <li>Limited to 500 sites, and erased together with everything else by "Reset counters"</li>
+        <li>In private (Incognito) windows, if you allow the extension to run there, the names of the sites you visit are never written to storage. Their counts are kept in memory only and forgotten when the last private tab is closed</li>
+      </ul>
+      <p>When you use "Hide element", the extension also stores, locally, the CSS selector of the element you chose together with the domain of the page (for example <code>#promo-box</code> on <code>example.com</code>), so it can be hidden on your next visit. These selectors never leave your browser and can be removed one by one or all at once in the extension popup.</p>
+      <p>Your choices for filter lists, the pause timer and the fingerprint guard switch for each site (including sites where it was switched off automatically after a bot-check page) are stored locally as well.</p>
+    </section>
+
+    <section class="glass">
+      <h2>3. Network activity</h2>
+      <p>Parasite Cloud uses Chrome's <code>declarativeNetRequest</code> API to block requests to known advertising, tracking, malware and fingerprinting addresses. The blocking is done by the browser itself. The extension never intercepts, reads or stores the content of your web traffic.</p>
+      <p>The extension makes <strong>no</strong> network requests of its own. It does not talk to any server.</p>
+    </section>
+
+    <section class="glass">
+      <h2>4. Permissions explained</h2>
+      <dl>
+        <div class="row"><dt><code>storage</code></dt><dd>Saves your settings and the block counters on your device.</dd></div>
+        <div class="row"><dt><code>alarms</code></dt><dd>Switches protection back on when a one-hour pause ends.</dd></div>
+        <div class="row"><dt><code>scripting</code></dt><dd>Leaves the fingerprint guard and the cosmetic filters out on whitelisted sites and while paused, hides leftover ad slots, and starts "Hide element" on the page when you click it.</dd></div>
+        <div class="row"><dt><code>declarativeNetRequest</code></dt><dd>Blocks ad, tracker and malware requests and removes tracking codes from links.</dd></div>
+        <div class="row"><dt><code>declarativeNetRequestFeedback</code></dt><dd>Reads which blocking rules matched on a page, to count what was blocked.</dd></div>
+        <div class="row"><dt>Access to all sites</dt><dd>Ads, trackers and cookie banners can be on any website, so the protection has to work on all of them. It also lets the popup see the address of the current page, to show how much was blocked there and to whitelist it.</dd></div>
+      </dl>
+    </section>
+
+    <section class="glass">
+      <h2>5. Third-party services</h2>
+      <p>Parasite Cloud does not use any third-party services, SDKs or analytics platforms. The extension is fully self-contained.</p>
+      <p>Its blocking rules are converted, ahead of time, from public filter lists (EasyList, EasyList Polish, EasyPrivacy, Fanboy's Annoyances, Peter Lowe's list, URLhaus, CERT Polska's warning list, StevenBlack hosts) and shipped inside the extension. The extension never downloads or updates anything while it runs. Lists change only when a new version of the extension is released. Licences are listed in <code>THIRD_PARTY_LISTS.md</code>.</p>
+    </section>
+
+    <section class="glass">
+      <h2>6. Data sharing</h2>
+      <p>No user data is sold, traded or passed to anyone. There is nothing to share, because nothing leaves your device.</p>
+      <p>The site names and counters described in section 2 are used only to show you what was blocked. The use of this information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+    </section>
+
+    <section class="glass">
+      <h2>7. Children's privacy</h2>
+      <p>The extension sends no data about anyone, including children under 13.</p>
+    </section>
+
+    <section class="glass">
+      <h2>8. Changes to this policy</h2>
+      <p>If this policy changes, the new version will appear on this page with a new date. The core promise, that nothing leaves your device, will not change.</p>
+    </section>
+
+    <section class="glass">
+      <h2>9. Contact</h2>
+      <p>Parasite Cloud is open source (GPLv3), so you can check all of the above yourself. For questions about this policy, open an issue at <a href="https://github.com/Xen0on/parasite-cloud/issues" target="_blank" rel="noopener">github.com/Xen0on/parasite-cloud</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

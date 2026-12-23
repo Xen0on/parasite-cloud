@@ -1,0 +1,67 @@
+{
+  "_comment": "Hand-curated, deliberately conservative cosmetic filters. tools/build-lists.js turns 'generic' into cosmetic-generic.css (registered at document_start, skipped on whitelisted sites) and merges 'sites' into the per-host shards. Removed on purpose vs. v9.1: broad [class*=...] guesses (gdpr, cookies, leadgen, popup-holder, social-bar, push-notification...), chat widgets (network rules already stop them loading), YouTube's .ytp-ad-module/.ytp-ad-player-overlay/.video-ads (hiding them made the skip button unclickable) and facebook FeedUnit_ (that selector matches every feed post). WP group sites (wp.pl, money.pl, o2.pl, ...): ad slots whose ad is blocked keep a grey 'WP / REKLAMA' placeholder image, up to 316 px tall and a dozen per page; the slot boxes have random class names, so they are found by that image.",
+  "generic": [
+    ".adsbygoogle", "ins.adsbygoogle", "[data-ad-client]", "[data-google-query-id]",
+    "[id^='div-gpt-ad']", "[id^='google_ads_iframe']", "[id^='google_ads_']",
+    "div.ad-container[data-ad]", "div.advertisement",
+    "iframe[src*='doubleclick.net']", "iframe[src*='googlesyndication.com']",
+    "iframe[src*='amazon-adsystem.com']", "iframe[src*='adnxs.com']", "iframe[src*='taboola.com']",
+    "#taboola-below-article-thumbnails", "[id^='taboola-']", ".trc_related_container", ".OUTBRAIN", "[data-widget-id^='AR_']",
+
+    "[class*='newsletter-popup']", "[class*='newsletter-modal']", "[class*='newsletter-overlay']",
+    "[class*='exit-intent']", "[class*='exitIntent']", "[class*='exit-popup']",
+    ".mc-modal", ".mc-closeModal", ".hustle-popup", ".hustle-modal", ".bloom-optin", "#bloom_popup", ".et_bloom_optin",
+    "#sib-popup-container", ".sib-container--popup", "[class*='optinmonster']", "#om-popup", ".om-holder",
+    ".privy-popup", "#privy-popup", "div[data-privy]", ".sumo-inner", "#sumo-container", ".sumome-react-popup",
+    ".wisepops", "#wisepops-popup", "div[data-wisepops]", ".sleeknote-container", "div[class^='snCustomUIContainer']",
+    ".justuno_overlay", "#justuno", ".justuno_popup", ".wheelio-popup", "#wheeloffortune-popup",
+
+    "#fb-customer-chat", ".fb-customerchat", ".fb_dialog",
+
+    ".onesignal-slidedown-container", "#onesignal-slidedown-container", ".onesignal-bell-container", "#onesignal-bell-launcher",
+    ".pushcrew-popup", ".pushcrew-widget", "#pushcrew-popup", ".pushengage-widget", "#pushengage-widget", ".pe-push-prompt",
+    "#cleverpush-panel",
+
+    ".fb-like", ".fb-share-button", ".twitter-follow-button",
+    ".addthis_toolbox", ".addthis-smartlayers", ".at-share-dock",
+    ".sharethis-inline-share-buttons", ".st-sticky-share-buttons",
+
+    "ytd-ad-slot-renderer", "ytd-banner-promo-renderer", "ytd-promoted-sparkles-web-renderer",
+    "ytd-promoted-video-renderer", "ytd-compact-promoted-video-renderer",
+    "ytd-video-masthead-ad-v3-renderer", "ytd-masthead-ad-v3-renderer", "#masthead-ad", "#player-ads",
+    ".ytd-mealbar-promo-renderer", "ytd-mealbar-promo-renderer", ".ytd-action-companion-ad-renderer",
+    "ytd-action-companion-ad-renderer", ".ytp-ad-overlay-container", ".ytp-ad-text-overlay",
+    ".ytp-ad-overlay-slot", ".ytp-ad-image-overlay",
+    "div[data-test-selector='ad-banner']", ".tw-interstitial-wrapper",
+    ".video-ad-wrapper", ".preroll-ad", ".midroll-ad", ".postroll-ad"
+  ],
+  "sites": {
+    "reddit.com": [".promotedlink", "[data-promoted]", "shreddit-ad-post", "[data-is-promoted-link='true']", "[data-before-content='promoted']"],
+    "amazon.com": ["[data-component-type='sp-sponsored-result']", ".s-sponsored-list-header", ".AdHolder"],
+    "amazon.de": ["[data-component-type='sp-sponsored-result']", ".s-sponsored-list-header", ".AdHolder"],
+    "amazon.pl": ["[data-component-type='sp-sponsored-result']", ".s-sponsored-list-header", ".AdHolder"],
+    "amazon.co.uk": ["[data-component-type='sp-sponsored-result']", ".s-sponsored-list-header", ".AdHolder"],
+    "ebay.com": [".srp-sponsored", ".x-sponsored-ad"],
+    "twitter.com": ["[data-testid='placementTracking']"],
+    "x.com": ["[data-testid='placementTracking']"],
+    "linkedin.com": [".ad-banner-container", ".ads-container"],
+    "facebook.com": ["div[data-ad-preview]", "[data-testid='ad_post']", "div[data-is-promoted='true']"],
+    "onet.pl": ["div.adocean-slot", "div[id^='adocean-']", "div[class*='AdSlotPlaceholder_']", "[data-slotplhr]"],
+    "wp.pl": ["div.wp-ad", "div[id^='box-ad-']", "div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "money.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "o2.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "pudelek.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "abczdrowie.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "dobreprogramy.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "gadzetomania.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "komorkomania.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "autokult.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "fotoblogia.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "parenting.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "polygamia.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "kafeteria.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "jastrzabpost.pl": ["div:has(> img[role='presentation'][class*='max-w-[100px]'][class*='-translate-x-1/2'])", ".wp-section-placeholder-container:has(img[role='presentation'][class*='max-w-[100px]'])"],
+    "interia.pl": ["div.ad-wrapper", "div#reklamaTop"],
+    "gazeta.pl": ["div.gazeta-ad"]
+  }
+}

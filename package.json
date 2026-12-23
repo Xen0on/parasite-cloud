@@ -1,0 +1,12 @@
+{
+  "name": "parasite-cloud",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Developer scripts for the Parasite Cloud browser extension. The extension itself has no dependencies.",
+  "scripts": {
+    "build": "node tools/build-rules.js && node tools/build-lists.js",
+    "build:fresh": "node tools/build-rules.js && node tools/build-lists.js --fetch",
+    "test": "node test/test-rules.js && node test/test-background.js && node test/test-background-restart.js",
+    "package": "node tools/package.js"
+  }
+}

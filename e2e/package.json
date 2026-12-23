@@ -1,0 +1,15 @@
+{
+  "name": "parasite-cloud-e2e",
+  "private": true,
+  "description": "Real-Chrome tests for Parasite Cloud (temporary profile, never your own)",
+  "scripts": {
+    "load": "node 01-load.js",
+    "rules": "node 02-rules.js",
+    "features": "node 03-features.js",
+    "sites": "node 04-sites.js base & node 04-sites.js ext",
+    "analyze": "node 04-analyze.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.12.0"
+  }
+}

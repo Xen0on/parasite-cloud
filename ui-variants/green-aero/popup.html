@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parasite Cloud</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pc-popup-root">
+    <div class="pc-card-container" id="pc-card">
+
+      <!-- ═════════════ FRONT: the "player" ═════════════ -->
+      <section class="pc-card-front">
+
+        <header class="win titlebar">
+          <img class="tb-logo" src="icons/icon32.png" alt="">
+          <span class="tb-title">PARASITE CLOUD</span>
+          <span class="tb-spacer"></span>
+          <span class="led" id="pc-led" data-kind="ok" title="Protection status"></span>
+        </header>
+
+        <div class="win display">
+          <div class="orb" aria-hidden="true"><img src="icons/icon128.png" alt=""></div>
+
+          <div class="lcd">
+            <div class="lcd-row">
+              <span class="lcd-label">THIS SITE</span>
+              <span class="chip" id="pc-threat-badge"><span id="pc-threat-emoji">🟢</span><span id="pc-threat-label">CLEAN</span></span>
+            </div>
+            <div class="lcd-big" id="pc-blocked-display">0</div>
+            <div class="lcd-row small">
+              <span class="lcd-label">TOTAL SESSION</span>
+              <span class="lcd-val" id="val-session-blocked">0</span>
+            </div>
+          </div>
+
+          <div class="lcd spectrum" id="spectrum" aria-label="Blocked by category">
+            <div class="vb" data-k="ads"         title="Ads"><span class="vbar"><i></i></span><b>ADS</b></div>
+            <div class="vb" data-k="trackers"    title="Trackers"><span class="vbar"><i></i></span><b>TRK</b></div>
+            <div class="vb" data-k="recorders"   title="Session recorders"><span class="vbar"><i></i></span><b>REC</b></div>
+            <div class="vb" data-k="popups"      title="Popups"><span class="vbar"><i></i></span><b>POP</b></div>
+            <div class="vb" data-k="miners"      title="Crypto miners"><span class="vbar"><i></i></span><b>MIN</b></div>
+            <div class="vb" data-k="fingerprint" title="Fingerprinters"><span class="vbar"><i></i></span><b>FNG</b></div>
+            <div class="vb" data-k="social"      title="Social trackers"><span class="vbar"><i></i></span><b>SOC</b></div>
+          </div>
+
+          <div class="indicators" id="indicators">
+            <span class="ind on" id="ind-net" title="Network blocking"><i></i>NETWORK</span>
+            <span class="ind on" id="ind-cos" title="Cosmetic filters and cookie banners"><i></i>COSMETIC</span>
+            <span class="ind on" id="ind-fp"  title="Fingerprint protection on this site"><i></i>FINGERPRINT</span>
+          </div>
+
+          <div class="statusline" id="pc-quick-status" data-kind="ok">
+            <span class="dot" id="qs-icon"></span>
+            <span class="qs-text" id="qs-text">Protection active</span>
+          </div>
+        </div>
+
+        <div class="win controls">
+          <button class="gbtn primary session-action-btn active" id="pc-protect-btn">
+            <span class="ico i-shield"></span><span class="lbl">Protection ON</span>
+          </button>
+
+          <div class="grid2">
+            <button class="gbtn" id="btn-pause" title="Switch protection off for one hour">
+              <span class="ico i-pause"></span><span class="lbl">Pause 1h</span>
+            </button>
+            <button class="gbtn" id="btn-picker" title="Click any element on the page to hide it for good">
+              <span class="ico i-target"></span><span class="lbl">Hide element</span>
+            </button>
+          </div>
+
+          <button class="gbtn aqua site-toggle-btn" id="pc-site-toggle">
+            <span class="ico i-globe"></span><span class="lbl">Whitelist this site</span>
+          </button>
+        </div>
+
+        <button class="gbtn ghost details-link-btn" id="pc-details-btn">
+          <span class="lbl">Details &amp; tools</span><span class="ico i-chev"></span>
+        </button>
+
+        <footer class="foot" id="pc-foot">Parasite Cloud</footer>
+      </section>
+
+      <!-- ═════════════ BACK: details & tools ═════════════ -->
+      <section class="pc-card-back">
+
+        <header class="win titlebar">
+          <button class="tb-btn flip-btn" id="pc-flip-back-btn" title="Back to the player">
+            <span class="ico i-back"></span><span class="lbl">Back</span>
+          </button>
+          <span class="tb-title">DETAILS &amp; TOOLS</span>
+          <span class="tb-spacer"></span>
+        </header>
+
+        <div class="tracker-details-container">
+
+          <div class="win">
+            <div class="win-title">Blocked by category</div>
+            <div class="category-breakdown">
+              <div class="cat-row"><span class="cat-name">Ads</span><span class="cat-bar" data-k="ads"><i></i></span><span class="cat-val" id="val-ads">0</span></div>
+              <div class="cat-row"><span class="cat-name">Trackers</span><span class="cat-bar" data-k="trackers"><i></i></span><span class="cat-val" id="val-trackers">0</span></div>
+              <div class="cat-row"><span class="cat-name">Recorders</span><span class="cat-bar" data-k="recorders"><i></i></span><span class="cat-val" id="val-recorders">0</span></div>
+              <div class="cat-row"><span class="cat-name">Popups</span><span class="cat-bar" data-k="popups"><i></i></span><span class="cat-val" id="val-popups">0</span></div>
+              <div class="cat-row"><span class="cat-name">Miners</span><span class="cat-bar" data-k="miners"><i></i></span><span class="cat-val" id="val-miners">0</span></div>
+              <div class="cat-row"><span class="cat-name">Fingerprint</span><span class="cat-bar" data-k="fingerprint"><i></i></span><span class="cat-val" id="val-fingerprint">0</span></div>
+              <div class="cat-row"><span class="cat-name">Social</span><span class="cat-bar" data-k="social"><i></i></span><span class="cat-val" id="val-social">0</span></div>
+            </div>
+          </div>
+
+          <div class="win">
+            <div class="win-title">This site</div>
+            <div class="list-row" id="fp-row">
+              <div class="list-name">Fingerprint protection<small id="fp-note">…</small></div>
+              <input type="checkbox" class="sw" id="fp-switch" title="Add noise to canvas and audio readouts on this site">
+            </div>
+            <div class="tools-hint" id="fp-hint" hidden>Reload the page to apply.</div>
+          </div>
+
+          <div class="win">
+            <div class="win-title">Filter lists</div>
+            <div id="lists-box" class="tools-box"></div>
+          </div>
+
+          <div class="win">
+            <div class="win-title">Hidden by you on this site</div>
+            <div id="user-rules-box" class="tools-box"></div>
+            <div class="popup-action-row" id="rules-actions" hidden>
+              <button class="gbtn small" id="btn-clear-rules"><span class="ico i-undo"></span><span class="lbl">Restore all</span></button>
+            </div>
+            <div class="tools-hint" id="rules-hint" hidden></div>
+          </div>
+
+          <div class="popup-action-row">
+            <button class="gbtn small ghost" id="btn-reset"><span class="ico i-refresh"></span><span class="lbl">Reset stats</span></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

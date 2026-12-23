@@ -1,0 +1,57 @@
+[
+ {
+  "id": "easylist",
+  "path": "rulesets/easylist.json",
+  "short": "EasyList",
+  "label": "EasyList + EasyList Polish + Peter Lowe (ads)",
+  "category": "ads",
+  "count": 4596,
+  "allowMax": 531
+ },
+ {
+  "id": "easyprivacy",
+  "path": "rulesets/easyprivacy.json",
+  "short": "EasyPrivacy",
+  "label": "EasyPrivacy (trackers)",
+  "category": "analytics",
+  "count": 9375,
+  "allowMax": 849
+ },
+ {
+  "id": "annoyances",
+  "path": "rulesets/annoyances.json",
+  "short": "Annoyances",
+  "label": "Fanboy's Annoyances without cookie notices (newsletter and notification pop-ups, social buttons, sticky videos)",
+  "category": "popups",
+  "count": 1389,
+  "allowMax": 116,
+  "ranges": [
+   [
+    864,
+    "popups"
+   ],
+   [
+    1389,
+    "social"
+   ]
+  ]
+ },
+ {
+  "id": "malware",
+  "path": "rulesets/malware.json",
+  "short": "Malware + phishing",
+  "label": "URLhaus (malware hosts) + CERT Polska warning list (phishing, scam shops)",
+  "category": "trackers",
+  "count": 1721,
+  "allowMax": 0
+ },
+ {
+  "id": "hosts",
+  "path": "rulesets/hosts.json",
+  "short": "StevenBlack",
+  "label": "StevenBlack unified hosts (adware, malware)",
+  "category": "trackers",
+  "count": 61,
+  "allowMax": 0
+ }
+]

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parasite Cloud: store graphics</title>
+<!-- Source of the Chrome Web Store graphics. e2e/shot-store.js photographs the real popup into orb-front.png /
+     orb-back.png, then opens this page as ?shot=front | back | tile and saves the result next to it. -->
+<style>
+  @font-face { font-family: 'Audiowide'; src: url('../fonts/Audiowide-Regular.ttf'); }
+  @font-face { font-family: 'Varela Round'; src: url('../fonts/VarelaRound-Regular.ttf'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { background: radial-gradient(ellipse 75% 90% at 68% 46%, #f3f5f6 0%, #cfd5d9 55%, #a2aaaf 100%); font-family: 'Varela Round', sans-serif; color: #12301f; }
+  h1 { font-family: 'Audiowide'; font-weight: 400; color: #20302a; text-shadow: 0 1px 0 rgba(255,255,255,0.7); }
+  .wide { display: none; height: 100%; align-items: center; justify-content: space-between; padding: 0 120px 0 96px; }
+  .wide .txt { width: 590px; }
+  .wide h1 { font-size: 60px; }
+  .wide .line { margin-top: 20px; font-size: 29px; line-height: 1.4; }
+  .wide .sub {
+    margin-top: 32px; padding: 20px 28px; width: 500px; border-radius: 28px; border: 1px solid #6f7f77; font-size: 21px; line-height: 1.8;
+    background: linear-gradient(#fbfffb 0%, #e3f7e2 46%, #c8efc7 54%, #e8fbdf 100%); box-shadow: inset 0 2px 7px rgba(20,60,35,0.35), 0 1px 0 #fff;
+  }
+  .wide img { height: 740px; }
+  .ex { position: absolute; left: 98px; bottom: 34px; font-size: 16px; color: #3f4d47; }
+  .tile { display: none; height: 100%; align-items: center; gap: 20px; padding: 0 22px; }
+  .reactor {
+    flex: none; width: 130px; height: 130px; border-radius: 50%; border: 14px solid transparent; display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(ellipse 60% 34% at 50% 16%, rgba(255,255,255,0.7), transparent) padding-box,
+      radial-gradient(circle at 50% 60%, #8dff4a 0%, #1f9c1a 48%, #063f0c 75%) padding-box,
+      conic-gradient(from 210deg, #f6f8f9, #7f898e 12%, #dfe4e7 24%, #5f686d 36%, #ffffff 50%, #8a9398 62%, #4f585d 74%, #d9dfe2 88%, #f6f8f9) border-box;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 0 0 1px #4b5357;
+  }
+  .reactor img { width: 76px; height: 76px; }
+  .tile h1 { font-size: 27px; white-space: nowrap; }
+  .tile p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+  body[data-shot="front"] .wide, body[data-shot="back"] .wide { display: flex; }
+  body[data-shot="tile"] .tile { display: flex; }
+  body[data-shot="front"] .back-only, body[data-shot="back"] .front-only { display: none; }
+</style>
+</head>
+<body>
+  <div class="wide">
+    <div class="txt">
+      <h1>Parasite Cloud</h1>
+      <p class="line front-only">Ads, trackers and fingerprinting, blocked before they load.</p>
+      <p class="line back-only">See what got blocked, by kind.</p>
+      <p class="sub front-only">18,000+ rules<br>Clicks "Reject all" on cookie banners<br>Runs on your machine, sends nothing</p>
+      <p class="sub back-only">Switch filter lists on and off<br>Fingerprint guard per site<br>Hide any element yourself</p>
+    </div>
+    <img class="front-only" src="orb-front.png" alt="">
+    <img class="back-only" src="orb-back.png" alt="">
+    <p class="ex">Example numbers</p>
+  </div>
+  <div class="tile">
+    <div class="reactor"><img src="../icons/icon128.png" alt=""></div>
+    <div><h1>Parasite Cloud</h1><p>A little anti-tracker.<br>Runs on your machine.</p></div>
+  </div>
+  <script>document.body.dataset.shot = new URLSearchParams(location.search).get('shot') || 'front';</script>
+</body>
+</html>
